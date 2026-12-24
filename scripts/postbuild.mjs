@@ -44,6 +44,7 @@ const toIndex = (htmlPath) => {
   fs.renameSync(htmlPath, path.join(dir, "index.html"));
 };
 for (const n of PAGES) toIndex(path.join(OUT, `${n}.html`));
+for (const f of fs.readdirSync(path.join(OUT, "projects"))) if (f.endsWith(".html") && f !== "index.html") toIndex(path.join(OUT, "projects", f));
 for (const f of fs.readdirSync(path.join(OUT, "tag"))) if (f.endsWith(".html")) toIndex(path.join(OUT, "tag", f));
 fs.rmSync(path.join(OUT, "_not-found.html"), { force: true });
 
@@ -99,6 +100,7 @@ const urls = [
   ["/projects/", posts[0].date],
   ["/writing/", posts[0].date],
   ["/about/", posts[0].date],
+  ...fs.readdirSync(path.join(OUT, "projects"), { withFileTypes: true }).filter((e) => e.isDirectory()).map((e) => [`/projects/${e.name}/`, posts[0].date]),
   ...fs.readdirSync(path.join(OUT, "tag"), { withFileTypes: true }).filter((e) => e.isDirectory() && fs.existsSync(path.join(OUT, "tag", e.name, "index.html")) && !/^page/.test(e.name)).map((e) => [`/tag/${e.name}/`, posts[0].date]),
   ...posts.map((p) => [`/${encodeURI(p.slug)}`, p.date]),
 ];

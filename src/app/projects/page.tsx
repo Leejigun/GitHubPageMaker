@@ -17,7 +17,7 @@ export default function Projects() {
               <div className="tag">{p.status} · {p.kind}</div>
               <h3>{p.name}</h3>
               <p>{p.blurb}</p>
-              <div className="acts">{p.links.map((l) => <a key={l.href} href={l.href}>{l.label} ›</a>)}</div>
+              <div className="acts"><a href={`/projects/${p.id}/`}>자세히 보기 ›</a></div>
               <div className="art"><img src={`/assets/products/${p.id}.png`} alt={`${p.name} 화면`} width={390} height={844} loading="lazy" /></div>
             </article>
           ))}
