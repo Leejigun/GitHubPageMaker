@@ -1,7 +1,6 @@
 source "https://rubygems.org"
 
 gem "jekyll", "~> 3.9"
-gem "rake", "~> 12.3.3"
 gem "html-proofer"
 # 구글 seo 플러그"
 gem "jekyll-seo-tag"
