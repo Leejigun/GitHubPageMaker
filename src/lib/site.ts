@@ -1,6 +1,6 @@
 // 사이트 전체에서 쓰는 값. 브랜드명은 여기 한 곳만 바꾸면 된다.
 export const site = {
-  brand: "BRAND",
+  brand: "Small Batch",
   url: "https://leejigun.github.io",
   tagline: "혼자 만들고, 직접 출시합니다.",
   description: "앱, 도구, 게임. 쓰는 사람이 있는 것만 만듭니다.",

@@ -11,7 +11,7 @@ import { slugOf } from "../src/lib/slug.mjs";
 
 const OUT = "out";
 const URL_BASE = "https://leejigun.github.io";
-const BRAND = "BRAND"; // src/lib/site.ts 의 brand 와 같은 값
+const BRAND = "Small Batch"; // src/lib/site.ts 의 brand 와 같은 값
 const PAGES = ["about", "projects", "writing"];
 
 const walk = (dir) =>
