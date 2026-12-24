@@ -1,2 +1,7 @@
 archive/
 origin/
+output/
+_site/
+vendor/
+.bundle/
+.DS_Store
