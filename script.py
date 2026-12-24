@@ -6,9 +6,9 @@ from urllib.parse import unquote
 
 # --- 설정값 ---
 ORIGIN_DIR = "origin"
-POST_DIR = "_posts"
-ASSETS_DIR = "assets/images"
-AUTHOR_NAME = "jglee"
+POST_DIR = "content/posts"
+ASSETS_FS = "public/assets/images"  # 파일을 두는 곳
+ASSETS_WEB = "assets/images"  # 글에 적히는 주소. public/ 은 빠진다
 
 def sanitize_filename(name):
     """
@@ -74,9 +74,9 @@ def process_post(post_path):
     new_post_filename_base = f"{post_date_str}-{safe_title}"
     new_post_filepath = os.path.join(POST_DIR, f"{new_post_filename_base}.md")
     
-    image_dir_fs_path = os.path.join(ASSETS_DIR, tags[0], new_post_filename_base)
+    image_dir_fs_path = os.path.join(ASSETS_FS, tags[0], new_post_filename_base)
     os.makedirs(image_dir_fs_path, exist_ok=True)
-    image_dir_web_path = image_dir_fs_path.replace("\\", "/")
+    image_dir_web_path = os.path.join(ASSETS_WEB, tags[0], new_post_filename_base).replace("\\", "/")
     
     image_location_map = {}
     for root, _, files in os.walk(post_path):
@@ -114,16 +114,10 @@ def process_post(post_path):
     content = re.sub(r"!\[(.*?)\]\((.*?)\)", replace_image_path, content)
 
     header = f"""---
-layout: post
-current: post
-navigation: True
 title: "{title}"
 date: {created_date.strftime("%Y-%m-%d 00:00:00")}
 cover: "{cover_path_final}"
 tags: {tags}
-class: post-template
-subclass: 'post tag-getting-started'
-author: {AUTHOR_NAME}
 ---
 """
     with open(new_post_filepath, 'w', encoding='utf-8') as f:
