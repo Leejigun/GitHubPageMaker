@@ -46,7 +46,7 @@ source_url: https://github.com/Leejigun/GitHubPageMaker
 # blogmaker(jekyll source folder)에 대한 github repository
 
 # 구글 analytics 추적 ID
-google_analytics: UA-154736789-1
+google_analytics: G-49WJ9K8VE2 # GA4 측정 ID. 비우면 추적 코드를 넣지 않는다
 
 # Social info
 navigation: True # show the navbar links
@@ -62,12 +62,6 @@ disqus_shortname: jglee # replace with your disqus username
 # disqus는 온라인 댓글 시스템. 댓글 기능을 사용하기 위해
 # disqus를 이용할 것인지 여부와 만약 사용하면
 # disqus shortname을 입력 ( disqus username이 아님 )
-# Google Analytics
-# google_analytics: UA-69281367-1 # replace with your GA tracking identifier
-
-# Google Analytics
-google_analytics:  # replace with your GA tracking identifier
-# Google Analytics을 사용할 경우 GA tracking identifier를 입력
 
 # Permalinks
 permalink: /:title
