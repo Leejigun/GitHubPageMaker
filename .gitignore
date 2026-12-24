@@ -1,7 +1,8 @@
 archive/
 origin/
-output/
-_site/
-vendor/
-.bundle/
+node_modules/
+.next/
+out/
 .DS_Store
+*.tsbuildinfo
+next-env.d.ts

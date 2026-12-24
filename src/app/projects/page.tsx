@@ -1,0 +1,34 @@
+import type { Metadata } from "next";
+import { Shot } from "@/components/Shot";
+import { projects, next } from "@/lib/projects";
+
+export const metadata: Metadata = { title: "프로젝트", description: "혼자 만들고 있는 앱과 도구들." };
+
+export default function Projects() {
+  return (
+    <>
+      <section className="wrap page-head">
+        <h1>만든 것들.</h1>
+        <p>지금 만들고 있는 것과 다음에 나올 것들입니다.</p>
+      </section>
+      <section className="wrap">
+        <div className="tiles">
+          {projects.map((p) => (
+            <article key={p.id} className={`tile reveal ${p.id}`}>
+              <div className="tag">{p.status} · {p.kind}</div>
+              <h3>{p.name}</h3>
+              <p>{p.blurb}</p>
+              <div className="acts"><a href={`/projects/${p.id}/`}>자세히 보기 ›</a></div>
+              <div className="art"><Shot shot={p.hero} /></div>
+            </article>
+          ))}
+        </div>
+        <div className="next reveal">
+          <div className="eyebrow">NEXT</div>
+          <h3>{next}</h3>
+          <p>다음에 나올 것들. 만들어지는 대로 여기에 추가됩니다.</p>
+        </div>
+      </section>
+    </>
+  );
+}

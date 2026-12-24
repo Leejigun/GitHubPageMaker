@@ -10,9 +10,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: ruby/setup-ruby@v1
+      - uses: actions/setup-node@v4
         with:
-          bundler-cache: true # .ruby-version을 읽는다
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
       - run: scripts/check.sh
 
   deploy:
@@ -25,10 +27,13 @@ jobs:
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v7
-      - uses: ruby/setup-ruby@v1
+      - uses: actions/setup-node@v4
         with:
-          bundler-cache: true
-      - run: JEKYLL_ENV=production bundle exec jekyll build -d output
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # 브랜드명이 자리표시자로 남아 있으면 라이브를 덮어쓰기 전에 여기서 멈춘다.
+      - run: REQUIRE_BRAND=1 scripts/check.sh
       # 배포 저장소 한 곳에만 쓰기 권한이 있는 deploy key를 쓴다.
       - uses: actions/checkout@v7
         with:
@@ -37,8 +42,7 @@ jobs:
           path: live
       - name: 배포 저장소 갱신
         run: |
-          rsync -a --delete --exclude .git output/ live/
-          touch live/.nojekyll
+          rsync -a --delete --exclude .git out/ live/
           cd live
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

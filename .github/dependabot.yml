@@ -1,13 +1,12 @@
 version: 2
 updates:
-  - package-ecosystem: bundler
+  - package-ecosystem: npm
     directory: /
     schedule:
       interval: monthly
-    # Jekyll 4로의 대형 업그레이드는 직접 판단한다.
-    ignore:
-      - dependency-name: jekyll
-        update-types: ["version-update:semver-major"]
+    groups:
+      minor-and-patch:
+        update-types: ["minor", "patch"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
