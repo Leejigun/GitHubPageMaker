@@ -9,7 +9,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true # .ruby-version을 읽는다
@@ -24,13 +24,13 @@ jobs:
       group: deploy
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - uses: ruby/setup-ruby@v1
         with:
           bundler-cache: true
       - run: JEKYLL_ENV=production bundle exec jekyll build -d output
       # 배포 저장소 한 곳에만 쓰기 권한이 있는 deploy key를 쓴다.
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           repository: Leejigun/Leejigun.github.io
           ssh-key: ${{ secrets.DEPLOY_KEY }}
