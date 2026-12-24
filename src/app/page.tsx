@@ -1,4 +1,5 @@
 import { site } from "@/lib/site";
+import { Shot } from "@/components/Shot";
 import { projects, next } from "@/lib/projects";
 import { allPosts } from "@/lib/posts";
 
@@ -21,7 +22,7 @@ export default function Home() {
               <h3>{p.name}</h3>
               <p>{p.blurb}</p>
               <div className="acts"><a href={`/projects/${p.id}/`}>자세히 보기 ›</a></div>
-              <div className="art"><img src={`/assets/products/${p.id}.png`} alt={`${p.name} 화면`} width={390} height={844} loading="lazy" /></div>
+              <div className="art"><Shot shot={p.hero} /></div>
             </article>
           ))}
         </div>

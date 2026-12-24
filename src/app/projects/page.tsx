@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Shot } from "@/components/Shot";
 import { projects, next } from "@/lib/projects";
 
 export const metadata: Metadata = { title: "프로젝트", description: "혼자 만들고 있는 앱과 도구들." };
@@ -18,7 +19,7 @@ export default function Projects() {
               <h3>{p.name}</h3>
               <p>{p.blurb}</p>
               <div className="acts"><a href={`/projects/${p.id}/`}>자세히 보기 ›</a></div>
-              <div className="art"><img src={`/assets/products/${p.id}.png`} alt={`${p.name} 화면`} width={390} height={844} loading="lazy" /></div>
+              <div className="art"><Shot shot={p.hero} /></div>
             </article>
           ))}
         </div>
