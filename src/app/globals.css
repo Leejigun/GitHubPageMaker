@@ -83,7 +83,7 @@ img { max-width: 100%; height: auto; }
 .theme-btn:hover { color: var(--fg); }
 
 /* 히어로 */
-.hero { text-align: center; padding: clamp(72px, 14vw, 140px) 0 clamp(56px, 9vw, 96px); }
+.hero { text-align: center; padding-top: clamp(72px, 14vw, 140px); padding-bottom: clamp(56px, 9vw, 96px); }
 .eyebrow { font-size: 14px; font-weight: 600; color: var(--fg-2); }
 .hero h1 { font-size: clamp(40px, 8.5vw, 80px); line-height: 1.04; letter-spacing: -0.045em; margin: 12px 0 0; font-weight: 700; }
 .hero h1 em { font-style: normal; color: var(--brand); }
@@ -98,7 +98,8 @@ img { max-width: 100%; height: auto; }
 .tile p { color: var(--fg-2); margin: 8px 0 0; font-size: 17px; }
 .tile .acts { margin-top: 14px; display: flex; gap: 18px; justify-content: center; flex-wrap: wrap; }
 .tile .acts a { color: var(--accent); font-size: 17px; }
-.tile .art { margin: auto auto 0; width: min(190px, 60%); aspect-ratio: 1 / 1.05; border-radius: 30px 30px 0 0; background: linear-gradient(180deg, var(--accent), color-mix(in srgb, var(--accent) 45%, var(--surface))); opacity: .92; margin-top: 28px; }
+.tile .art { margin: 28px auto 0; width: min(220px, 64%); aspect-ratio: 1 / 1.05; overflow: hidden; border: 6px solid var(--accent); border-bottom: 0; border-radius: 34px 34px 0 0; background: var(--surface); }
+.tile .art img { display: block; width: 100%; height: auto; }
 .drip { --accent: var(--p-drip); }
 .diary { --accent: var(--p-diary); }
 .next { margin-top: 14px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); text-align: center; padding: 44px 24px; }
@@ -107,7 +108,7 @@ img { max-width: 100%; height: auto; }
 .next p { color: var(--fg-2); margin: 6px 0 0; }
 
 /* 섹션 */
-.section { padding: clamp(56px, 9vw, 100px) 0 0; }
+.section { padding-top: clamp(56px, 9vw, 100px); }
 .section h2 { font-size: clamp(28px, 4.4vw, 40px); letter-spacing: -0.04em; margin: 0 0 16px; line-height: 1.15; }
 .section .kicker { color: var(--brand-text); font-weight: 700; font-size: 14px; letter-spacing: 0.04em; margin: 0 0 4px; }
 .list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
@@ -118,7 +119,7 @@ img { max-width: 100%; height: auto; }
 .more { display: inline-block; margin-top: 14px; }
 
 /* 글 */
-.page-head { padding: clamp(48px, 8vw, 88px) 0 28px; }
+.page-head { padding-top: clamp(48px, 8vw, 88px); padding-bottom: 28px; }
 .page-head h1 { font-size: clamp(34px, 6vw, 56px); letter-spacing: -0.045em; line-height: 1.1; margin: 0; }
 .page-head p { color: var(--fg-2); font-size: 19px; margin: 12px 0 0; }
 .read { max-width: var(--read); margin: 0 auto; padding: 0 22px; }
